@@ -14,7 +14,7 @@ export default function Counter(){
         //   borderRadius: 20px;
     }
     return(
-        <div style={CounterStyle}>
+        <div style={CounterStyle} className="cards">
             <h3>Count: {count}</h3>
             <button onClick={handleAdd}>Add:</button>
         </div>

@@ -1,10 +1,22 @@
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import reactLogo from './assets/react.svg';
 import Counter from './counter';
 import Batsman from './batsman';
+import Users from './user';
 import './App.css'
+import Friends from './friends';
+
+
+const fetchUsers = fetch('https://jsonplaceholder.typicode.com/users').then(res => res.json())
+const fetchFriends = async() =>{
+  const res = await fetch('https://jsonplaceholder.typicode.com/users');
+  return res.json();
+}
 
 function App() {
+
+  const friendsPromise = fetchFriends();
+
   const [count, setCount] = useState(0)
   function handleClick(){
     alert('i amake ghuta mario na')
@@ -45,6 +57,12 @@ function App() {
         </button>
       </div>
 
+      <Suspense fallback={<h3>Loading...</h3>}>
+             <Users fetchUsers ={fetchUsers}> </Users>
+      </Suspense>
+      <Suspense fallback={<h3>Loading hocche...</h3>}>
+             <Friends friendsPromise ={friendsPromise}> </Friends>
+      </Suspense>
       <Counter></Counter>
       <Batsman></Batsman>
 
